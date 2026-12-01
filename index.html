@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f5">
+<meta name="color-scheme" content="light">
+<title>アバターの観察調査</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="brand"><i aria-hidden="true"></i>アバター観察調査</div><span id="header-state">参加手続き</span></header>
+<noscript>この調査にはJavaScriptが必要です。ブラウザの設定をご確認ください。</noscript>
+<main>
+<section id="entry" class="welcome">
+ <div class="intro">
+  <p class="overline">参加のご案内</p>
+  <h1>アバターの<br>観察調査</h1>
+  <p class="lead">画面に現れるアバターを観察し、<br class="wide">その外見から質問にお答えください。</p>
+  <dl class="facts"><div><dt>試行数</dt><dd>22<span> 回</span></dd></div><div><dt>回答形式</dt><dd>2<span> 択</span></dd></div></dl>
+ </div>
+ <form id="entry-form" class="paper">
+  <h2>参加の手続き</h2><div id="consent-text" class="description"></div>
+  <label for="code">参加者コード</label><input id="code" required maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="配布されたコード" aria-describedby="code-hint">
+  <small id="code-hint">研究担当者が配布したコードを入力してください。</small>
+  <label class="check"><input id="agree" type="checkbox" required> <span>説明を読み、参加に同意します</span></label>
+  <button class="primary arrow" id="enter" disabled>準備画面へ</button>
+  <small id="preload" role="status">画像を読み込んでいます…</small>
+ </form>
+</section>
+<section id="ready" class="single" hidden>
+ <div class="trial-meta"><span class="overline">試行の準備</span><span class="counter"></span></div>
+ <progress max="22" value="0" aria-label="回答済みの試行"></progress>
+ <h1>準備ができたら、<br>試行を始めてください。</h1>
+ <p id="ready-note" class="lead"></p>
+ <button class="primary arrow" id="start">試行を始める</button>
+</section>
+<section id="trial" hidden>
+ <div id="stage-area"><canvas id="avatar" aria-label="観察するアバター"></canvas></div>
+ <div id="response-panel"><div class="trial-meta"><span class="overline">観察と回答</span><span class="counter"></span></div>
+  <div id="response-space"><div id="observe" role="status">アバターを観察してください。</div>
+   <div id="question-box" class="concealed"><h2 id="question">このアバターの外見を見て、会話による意思疎通ができる相手だと感じますか？</h2>
+    <div class="answers" role="group" aria-labelledby="question"><button id="yes" aria-pressed="false">はい</button><button id="no" aria-pressed="false">いいえ</button></div>
+    <button id="next" class="primary arrow" disabled>次へ</button>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="debrief" class="single" hidden>
+ <p class="overline">22 試行の回答が完了しました</p><h1>最後の質問</h1>
+ <label for="comment">どのような外見的特徴を基準に、『はい』『いいえ』を判断しましたか？</label>
+ <small>任意回答です。空欄でも完了できます。</small>
+ <textarea id="comment" maxlength="2000" rows="4"></textarea><button id="finish" class="primary arrow">回答を完了する</button>
+</section>
+<section id="complete" class="single" hidden>
+ <p class="overline">調査終了</p><h1>ご協力ありがとう<br>ございました。</h1>
+ <p>22試行の回答をこのブラウザに保存しました。結果をコピーして、研究担当者が指定した宛先にお送りください。</p>
+ <button id="copy" class="primary">回答結果をコピーする</button><p id="copy-status" role="status"></p>
+ <div class="downloads"><button id="csv">CSVを保存</button><button id="json">JSONを保存</button></div>
+ <small>メッセージの文字数を超える場合は、保存したファイルを添付してください。</small>
+ <details id="manual"><summary>手動でコピーする</summary><label for="result">回答結果（JSON）</label><textarea id="result" readonly rows="5" spellcheck="false"></textarea><button id="select">全文を選択</button></details>
+ <button id="home" class="text-button">開始画面へ戻る</button>
+</section>
+</main>
+<div id="issue" role="alert" hidden></div>
+</body></html>
